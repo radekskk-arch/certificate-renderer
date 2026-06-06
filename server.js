@@ -34,15 +34,16 @@ app.post("/render", async (req, res) => {
     const svgText = await svgResponse.text();
 
     browser = await chromium.launch({
-      headless: true,
+  headless: true,
+  args: ["--no-sandbox", "--disable-dev-shm-usage"],
     });
 
     const page = await browser.newPage({
-      viewport: {
-        width: 1400,
-        height: 1000,
-      },
-      deviceScaleFactor: 2,
+  viewport: {
+    width: 2480,
+    height: 3508,
+  },
+  deviceScaleFactor: 1,
     });
 
     await page.setContent(svgText, {
@@ -50,9 +51,10 @@ app.post("/render", async (req, res) => {
     });
 
     const pngBuffer = await page.screenshot({
-      type: "png",
-      fullPage: true,
-    });
+  type: "png",
+  fullPage: false,
+  timeout: 120000,
+});
 
     await browser.close();
 
